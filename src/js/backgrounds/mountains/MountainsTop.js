@@ -1,72 +1,28 @@
-import Renderer from "../../Renderer";
-import Ground from "../Ground";
+import Mountain from "../Mountain.js";
 
-export default class MountainsTop {
-    // --- Sprite ---
-    /** Moutain image */
+const topMountainImages = Object.values(
+    import.meta.glob("../../../assets/lvl1/haut/*.png", {
+        eager: true,
+        import: "default"
+    })
+);
+
+export default class MountainsTop extends Mountain {
+    static images = topMountainImages;
     static image = new Image();
+    static canvasHeight = 0;
 
-    // --- Position ---
-    /** Moutain position */
-    static x = 0;
-    static y = 0;
-
-    static randomNumberX;
-    static randomNumberY;
-
-    static async init() {
-        await this.loadImage(this.generateRandomImage());
-
+    static async init(canvasWidth, canvasHeight) {
+        this.canvasHeight = canvasHeight;
+        await this.loadImage(this.generateRandomImage(), canvasWidth);
     }
 
-    static loadImage(generateRandomImage) {
-        return new Promise((resolve, reject) => {
-            this.image.onload = resolve;
-
-            this.image.onerror = () => {
-                reject(new Error(
-                    "Unable to load Moutain image: " + generateRandomImage
-                ));
-            };
-
-            this.image.src = generateRandomImage;
-
-            this.randomNumberX = Math.random() * Renderer.canvas.width + Renderer.canvas.width;
-            this.randomNumberY = Math.random() * (Ground.y - this.image.height);
-
-            this.x = this.randomNumberX;
-            this.y = this.randomNumberY;
-        });
-    }
-
-    static update(deltaTime, firstPlanVx) {
-        const frameScale = deltaTime * 60;
-
-        this.x -= firstPlanVx * frameScale;
-
-        this.updateLoop();
-    }
-
-    static async updateLoop() {
-        if (this.x + this.image.width < 0) {
-            await this.loadImage(this.generateRandomImage());
-        }
-    }
-
-    static draw(ctx) {
-        ctx.drawImage(this.image, this.x, this.y);
-    }
-
-    static drawAABBbox(ctx) {
-        ctx.beginPath();
-        ctx.fillStyle = "rgba(255, 0, 0, 0.3)";
-        ctx.rect(this.x, this.y, this.image.width, this.image.height);
-        ctx.fill();
+    static onImageLoaded() {
+        this.y = Math.random() * this.canvasHeight - this.displayHeight;
     }
 
     static generateRandomImage() {
-        const randomNumber = Math.floor(Math.random() * 10 + 1);
-
-        return `/Flappy/src/assets/lvl1/haut/montagne_haut_${randomNumber < 10 ? "0" + randomNumber : randomNumber}.png`;
+        const randomIndex = Math.floor(Math.random() * this.images.length);
+        return this.images[randomIndex];
     }
 }

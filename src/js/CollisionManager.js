@@ -4,8 +4,8 @@ export default class CollisionManager {
     static pixelCache = new WeakMap();
 
     static getAABB(object) {
-        const width = object.displaySize ?? object.image.width;
-        const height = object.displaySize ?? object.image.height;
+        const width = object.displayWidth ?? object.displaySize ?? object.image.width;
+        const height = object.displayHeight ?? object.displaySize ?? object.image.height;
 
         return {
             x: object.x,
@@ -40,8 +40,8 @@ export default class CollisionManager {
             ? object.sprite
             : object.image;
 
-        const width = object.displaySize ?? image.width;
-        const height = object.displaySize ?? image.height;
+        const width = object.displayWidth ?? object.displaySize ?? image.width;
+        const height = object.displayHeight ?? object.displaySize ?? image.height;
 
         const sx = isSpriteSheet ? object.spriteFrameX : 0;
         const sy = 0;
@@ -155,6 +155,11 @@ export default class CollisionManager {
                     ay < 0 || ay >= a.height ||
                     bx < 0 || bx >= b.width ||
                     by < 0 || by >= b.height
+                ) continue;
+
+                if (
+                    (objectA.isCollisionPixel && !objectA.isCollisionPixel(ax, ay)) ||
+                    (objectB.isCollisionPixel && !objectB.isCollisionPixel(bx, by))
                 ) continue;
 
                 const indexA = (ay * a.width + ax) * 4;

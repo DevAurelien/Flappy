@@ -45,8 +45,8 @@ export default class Params {
 
     baliseAudios.forEach((item) => {
       const isEffect =
-        item.classList.contains("son_player") ||
-        item.classList.contains("son_bruitages");
+        item.classList.contains("son-player") ||
+        item.classList.contains("bruitages");
 
       item.volume =
         isEffect && volume > 0

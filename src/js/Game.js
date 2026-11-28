@@ -7,6 +7,7 @@ import Background from "./Background.js";
 import CollisionManager from "./CollisionManager.js";
 import Params from "./Params.js";
 import Audio from "./Audio.js";
+import Score from "./Scores.js";
 
 export default class Game {
   // --- Game state ---
@@ -28,7 +29,7 @@ export default class Game {
     Params.init();
     Audio.init(); // lancement de l'audio
 
-    Renderer.draw();
+    Renderer.draw(Background, Player);
 
     this.registerEvents();
 
@@ -37,9 +38,13 @@ export default class Game {
   }
 
   static async initGame() {
-    await Background.init(Renderer.height);
+    await Background.init(Renderer.width, Renderer.height);
 
     await Player.init(Renderer.width, Renderer.height, Background.Ground.y);
+
+    World.initTime();
+    
+    Score.init();
   }
 
   static registerEvents() {
@@ -57,6 +62,9 @@ export default class Game {
       cancelAnimationFrame(this.requestId);
       this.requestId = null;
 
+      Score.stopChrono();
+      Score.saveToLocalStorage();
+
       Ui.showOverlay();
     });
 
@@ -71,11 +79,10 @@ export default class Game {
     this.isStarting = true;
     try {
       await this.initGame();
+     
 
       Ui.hideBtnPlay();
       Ui.hideOverlay();
-
-      World.initTime();
 
       this.gameOver = false;
       this.startPlay = true;
@@ -93,6 +100,7 @@ export default class Game {
 
     Background.update(World.deltaTime);
     Player.update(World.deltaTime, World.gravity);
+    Score.update(World.timeElapsed);
 
     CollisionManager.checkWorldBounds(Player);
 
@@ -102,7 +110,7 @@ export default class Game {
     );
 
     for (const object of potentialCollisions) {
-      if (CollisionManager.checkPixelPerfect(Player, object)) {
+      if (CollisionManager.checkPixelPerfect(Player, object, -10)) {
         console.log("Pixel Perfect Collision !");
 
         Player.die();
@@ -112,7 +120,7 @@ export default class Game {
 
     if (this.gameOver) return;
 
-    Renderer.draw();
+    Renderer.draw(Background, Player);
 
     this.requestId = requestAnimationFrame((timestamp) => {
       this.loop(timestamp);
