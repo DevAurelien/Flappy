@@ -1,4 +1,4 @@
-import GameEvent from "./GameEvent";
+import GameEvent from "./GameEvent.js";
 const sonPlayerElement = document.querySelector(".son-player");
 const sonBruitagesElement = document.querySelector(".bruitages");
 const levelElement = document.getElementById("affichage-level");
@@ -22,7 +22,6 @@ export default class Audio {
   static baliseNiv3 = baliseNiv3;
   static baliseNiv4 = baliseNiv4;
   static volumeCurseur = 0.1;
-  static volumeCurseur = 0.1; // pour qu'il ferme sa bouche quand on debug
   static volumeJoueur = 0.2;
   static volumeMax = 1;
   static volumeMin = 0;

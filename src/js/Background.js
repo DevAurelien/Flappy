@@ -1,11 +1,11 @@
 
 import Ground from "./backgrounds/Ground.js";
-import Mountains from "./backgrounds/Mountain.js";
+import Mountains from "./backgrounds/Mountains.js";
 import Sky from "./backgrounds/Sky.js";
 
 export default class Background {
 
-    static firstPlanVx = 5;
+    static firstPlanVx = 10;
 
     static skyVx = 1;
 
@@ -17,10 +17,10 @@ export default class Background {
         return Mountains;
     }
 
-    static async init(height) {
+    static async init(width, height) {
         await Ground.init(height);
         await Sky.init();
-        await Mountains.init(Ground.y);
+        await Mountains.init(Ground.y, width, height);
     }
 
     static update(deltaTime) {

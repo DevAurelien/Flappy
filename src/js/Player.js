@@ -10,6 +10,7 @@ export default class Player {
     static spriteFrameSize = 256;
     static spriteFrameX = 0;
     static displaySize = 100;
+    static collisionInsetRatio = 0.03;
 
     // --- Position ---
     static canvasWidth = 0;
@@ -22,6 +23,7 @@ export default class Player {
     static velocityY = 0;
     static gravity = 0;
     static bounceVelocity = 3;
+    static jumpPower = -7;
 
     static groundLimitY = 0;
     static groundMargin = 50;
@@ -171,7 +173,7 @@ export default class Player {
         if (this.isDead) return;
         
         this.resetAnimation();
-        this.velocityY = -5;
+        this.velocityY = this.jumpPower;
 
     }
 

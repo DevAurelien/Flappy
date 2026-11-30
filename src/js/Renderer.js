@@ -1,6 +1,3 @@
-import Background from "./Background";
-import Player from "./Player";
-
 export default class Renderer {
 
     // Canvas
@@ -37,12 +34,10 @@ export default class Renderer {
     /**
      * Dessine les éléments du jeu
      */
-    static draw() {
+    static draw(background, player) {
         this.ctx.clearRect(0, 0, this.width, this.height);
 
-        Background.draw(this.ctx);
-        // Background.drawAABBbox(this.ctx);
-        // Player.drawAABBbox(this.ctx);
-        Player.draw(this.ctx);
+        background.draw(this.ctx);
+        player.draw(this.ctx);
     }
 }
